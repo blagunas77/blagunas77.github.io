@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D structural analysis program | Bryan Lagunas</title>
+<meta name="description" content="Co-developed MATLAB program for first-order elastic analysis of 3D frames, checked against MASTAN2.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero short frame"><nav aria-label="Main"><a class="mark" href="index.html" aria-label="Bryan Lagunas, home"><img src="images/logos/bl.svg" alt="" width="41" height="22"></a>
+<a href="index.html">Home</a><a href="resume.html">Resume</a><a href="projects.html" aria-current="true">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<div class="title"><h1>3D structural analysis program</h1><p>What happens inside the software engineers use to analyze a frame?</p></div></header>
+<main>
+<section class="white"><div class="wrap"><div class="facts"><div><b>5</b>frame problems matched MASTAN2</div><div><b>0.1%</b>or less difference in results</div><div><b>12</b>degrees of freedom per element</div><div><b>0.04 s</b>to run 1,024 elements</div></div></div></section>
+<section><div class="wrap split"><div><h2>The problem</h2><p>Structural engineers rely on software to find how a frame moves and where its forces go. For Stanford's Advanced Structural Analysis course, my teammate and I wrote that kind of program ourselves in MATLAB. It runs inside MASTAN2, which handles the model input and result plots.</p>
+<h3>My role</h3><p>I co-developed the program in a team of two, from October to December 2026. We met every two weeks to plan and split the work. For the first submission, I wrote the Element class and my teammate wrote the Node class. We both reviewed and debugged all the code before each submission. The course supplied starter templates.</p></div>
+<figure><img src="images/frame-element.svg" width="600" height="240" alt="Beam-column element with two nodes, each with three translation directions"><figcaption>The building block of the program: a beam-column element. Each node can move along x, y and z and rotate about them, giving 12 degrees of freedom.</figcaption></figure></div></section>
+<section class="white"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><b>Model</b>The user draws the frame, supports and loads in MASTAN2.</li><li><b>Build</b>Node and Element objects compute lengths, stiffness and fixed-end forces.</li><li><b>Assemble</b>Element stiffness goes into one sparse global matrix.</li><li><b>Solve</b>The program finds displacements, reactions and member forces.</li><li><b>Check</b>It tests stability and equilibrium, then returns results to MASTAN2.</li></ol>
+<div class="two"><div><h3>What it handles</h3><ul><li>3D frames with shear deformation</li><li>Loads at nodes and uniform loads along members</li><li>All support types, including supports that move, such as settlement</li></ul></div><div><h3>How it checks itself</h3><ul><li>Estimates how many digits of accuracy are lost, and flags the model as unstable above 12.</li><li>Recalculates the applied loads from the solution and reports the largest error.</li></ul></div></div></div></section>
+<section><div class="wrap split"><figure><img src="images/rack-matlab.png" width="1364" height="1140" alt="3D steel rack frame bending sideways, colored from blue at the base to red at the top by how far each point moves"><figcaption>Our program's results, plotted in MATLAB, for an example rack made of 2-inch square steel tube. The movement is drawn 400 times larger. Dashed lines show the unloaded shape.</figcaption></figure>
+<div><h2>See it work</h2><p>This example rack is split into 312 elements. It carries 500 lb on each of three shelf levels, plus a sideways push of 30% of that weight, applied off center.</p><p>The front moves farther than the back because the push is off center, so the rack twists as it sways. A flat, 2D model would miss that.</p><p>The top front moves 0.018 in. and the top back moves 0.013 in. MASTAN2 gives the same answer for this rack. This is an extra example, not part of the course report.</p></div></div></section>
+<section class="white"><div class="wrap split"><div><h2>What we found</h2><ul><li><b>The program agrees with MASTAN2.</b> Displacements, reactions and member forces matched within 0.1% in five frame problems.</li><li><b>Shear deformation matters.</b> It made up about 17 to 18% of the lateral drift in a 3-story frame.</li><li><b>Sparse storage keeps it fast.</b> Going from 256 to 1,024 elements took about 2.6 times longer, for 4 times the elements.</li><li><b>More elements cost some precision.</b> The finer the model, the more digits are lost in the solution.</li></ul></div>
+<figure><img src="images/frame-runtime.svg" width="403" height="302" alt="Line chart of run time: about 7 milliseconds up to 16 elements, rising to 42.6 milliseconds at 1,024 elements"><figcaption>Run time is nearly flat up to 16 elements. After the first step, each point has 4 times as many elements as the one before.</figcaption></figure></div></section>
+<section><div class="wrap"><h2>Checked against MASTAN2</h2><p class="lead">One result from each of the five frame problems in our report.</p><div class="tbl"><table><thead><tr><th>What we checked</th><th>MASTAN2</th><th>Our program</th></tr></thead><tbody>
+<tr><td>Problem 1: sideways movement</td><td>0.7447 mm</td><td>0.7449 mm</td></tr>
+<tr><td>Problem 2: vertical movement</td><td>35.5 mm</td><td>35.5 mm</td></tr>
+<tr><td>Problem 3: largest movement in a 3D frame</td><td>62.34 mm</td><td>62.34 mm</td></tr>
+<tr><td>Problem 4: roof drift of a 3-story frame</td><td>0.1164 in.</td><td>0.1164 in.</td></tr>
+<tr><td>Problem 5: base moment after a support settles 1 in.</td><td>2,160 kip-in.</td><td>2,160 kip-in.</td></tr>
+</tbody></table></div></div></section>
+<section class="limits"><div class="wrap two"><div><h2 class="left">Limits</h2><p>The analysis is first-order and linear-elastic, so it does not capture yielding, buckling or second-order effects.</p><p>We also pushed it until it broke. With one member made 10<sup>16</sup> times stiffer than its neighbors, MASTAN2 gave no answer. Our program returned numbers, but they were wrong.</p></div>
+<div><h2 class="left">What I learned</h2><p>We started with an introductory understanding of finite element analysis. Building the program showed us what goes on under the hood, and why object-oriented code is useful for structural analysis.</p></div></div></section>
+<section><div class="wrap"><p class="lead" style="margin-bottom:0"><b>Tools:</b> MATLAB, MASTAN2, GitHub<br><br>The code is not posted because this is a course assignment.</p></div></section>
+<section class="white"><div class="wrap"><h2 class="skills-title">Top Skills Utilized</h2>
+<ul class="skills"><li>Structural Analysis Programming</li><li>3D Frame Analysis</li><li>Object-Oriented MATLAB</li><li>Software Verification</li></ul></div></section>
+<div class="band"><h2>More Projects</h2></div>
+<section class="white"><div class="wrap"><div class="tiles three">
+<a class="tile" href="steel-connection-plates.html"><img src="images/gusset-plate.jpg" style="object-position:50% 6%" alt="Steel plate bolted to a brace and welded to a column"><img class="corner" src="images/logos/aisc-square.png" alt="AISC logo"><span>AISC Research Fellowship</span></a>
+<a class="tile" href="base-isolator.html"><img src="images/building-drawing.png" alt="Drawing of the small 3D printed building with dimensions"><span>Virginia Tech Structural Dynamics Course Project</span></a>
+<a class="tile" href="etabs-lateral-models.html"><img src="images/project-construction.jpg" alt="Building under construction with a crane at sunset"><img class="corner" src="images/logos/thornton-tomasetti-square.svg" alt="Thornton Tomasetti logo"><span>Thornton Tomasetti Internship</span></a>
+</div></div></section>
+</main>
+<footer>
+<a href="mailto:ablagunas03@gmail.com">ablagunas03@gmail.com</a>
+<a href="https://www.linkedin.com/in/bryanlagunas/">LinkedIn</a>
+<a href="credits.html">Photo credits</a>
+</footer>
+</body>
+</html>

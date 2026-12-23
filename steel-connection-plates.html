@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steel connection plates | Bryan Lagunas</title>
+<meta name="description" content="Nonlinear finite element study of steel connection plates under combined axial force, shear and bending.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero short"><nav aria-label="Main"><a class="mark" href="index.html" aria-label="Bryan Lagunas, home"><img src="images/logos/bl.svg" alt="" width="41" height="22"></a>
+<a href="index.html">Home</a><a href="resume.html">Resume</a><a href="projects.html" aria-current="true">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<div class="title"><h1>Finite element study of steel connection plates</h1><p>How much axial force, shear and bending can a plate carry at once?</p></div></header>
+<main>
+<section class="white"><div class="wrap"><h2>Real Plate vs. FEA Model</h2><div class="pair">
+<figure><img src="images/gusset-plate.jpg" width="2024" height="2160" alt="Brown steel plate bolted to a brace and welded to a column"><figcaption>A steel gusset plate, welded to the column on its right side.</figcaption></figure>
+<figure><img src="images/plate-stress.png" alt="Finite element model of a plate, green where stress is low and red where it is high near the fixed edge"><figcaption>My model of a 12 in. wide plate, turned to match the photo. Red shows the highest stress, near the fixed edge. It is not the exact plate in the photo.</figcaption></figure>
+</div><p class="btns"><a class="btn" href="https://drive.google.com/file/d/16-PxY1DCQlVYx2EtUglsbEyFrotmHIMH/view?usp=sharing" target="_blank" rel="noopener">Read the paper</a></p></div></section>
+<section><div class="wrap"><div class="facts"><div><b>9</b>existing equations compared</div><div><b>50</b>data points from the model</div><div><b>2</b>new equations fitted</div><div><b>0.022</b>average RMSE of the best fit</div></div></div></section>
+<section><div class="wrap split"><div><h2>The problem</h2><p>Steel connection plates carry axial force, shear and bending together. Engineers check them with interaction equations, but those equations had not been compared with a finite element plastic capacity benchmark for rectangular plates.</p>
+<h3>My role</h3><p>I carried out this study as an AISC Research Fellow at Virginia Tech from January 2025 to May 2026. Dr. Matthew Eatherton was my faculty sponsor, and Rafael Sabelli gave feedback. I built on existing analysis code and wrote about 30% of the final code myself.</p></div>
+<figure><img src="images/deformed-shape.png" width="1591" height="1001" alt="Deformed plate mesh, fixed at the base, with yielded elements in red" loading="lazy"><figcaption>Deformed plate, displacements scaled by 5. Red elements are concentrated near the fixed edge.</figcaption></figure></div></section>
+<section class="white"><div class="wrap split"><figure><img src="images/model-setup.png" width="1378" height="771" alt="Diagram of the plate model with a fixed base and axial and shear forces along the top edge" loading="lazy"><figcaption>Model setup: the base is fixed, and forces are applied along the top edge.</figcaption></figure>
+<div><h2>The model</h2><ul><li>Nonlinear 2D plane-stress model in OpenSees, generated and processed with MATLAB.</li><li>Four-node quadrilateral elements with J2 plasticity.</li><li>50 ksi yield stress and 12 in. plate width.</li><li>Constant axial load, then increasing shear until the plate's shear stiffness approached zero.</li></ul></div></div></section>
+<section><div class="wrap split"><div><h2>Checking the mesh</h2><p>I compared five element sizes. Refining beyond 1/24 of the plate width (0.5 in.) changed the results very little, so I used that size.</p></div>
+<figure><img src="images/mesh-study.png" width="1461" height="1098" alt="Shear and moment interaction curves for five mesh sizes, moving closer together as the mesh gets finer" loading="lazy"><figcaption>The curves nearly converge as elements get smaller. Axial load is 40% of plastic capacity.</figcaption></figure></div></section>
+<section class="white"><div class="wrap"><h2>What I found</h2><div class="split"><figure><img src="images/interaction-surface.png" width="1343" height="1009" alt="Moment ratio against shear ratio for five axial load levels; capacity shrinks as axial load grows" loading="lazy"><figcaption>Plate capacity at five axial load levels. Points inside a curve are within the plastic capacity.</figcaption></figure>
+<ul><li><b>One equation can be unconservative.</b> At high axial load, AISC Manual Eq. 9-1 (Astaneh) predicted more shear capacity than the model.</li><li><b>Some plates exceeded the plastic moment.</b> This happened at low axial and shear load, because of restraint at the fixed edge and Poisson's effect.</li><li><b>Two new equations fit the model closely.</b> A shifted ellipse had an average RMSE of 0.022, and a general power function had 0.029.</li></ul></div>
+<div style="margin-top:40px"><figure><img src="images/fitted-ellipse.png" width="2100" height="1288" alt="Six plots comparing the fitted ellipse with finite element results at each axial load level" loading="lazy"><figcaption>The shifted ellipse (colored lines) against the finite element results (points).</figcaption></figure></div></div></section>
+<section class="limits"><div class="wrap two"><div><h2 class="left">Limits</h2><p>The model leaves out buckling and fracture. Both new equations need to be validated against physical tests before anyone uses them in design.</p></div>
+<div><h2 class="left">What I learned</h2><p>A clean fit to a model is only as good as the failure modes that model includes.</p></div></div></section>
+<section><div class="wrap"><p class="lead" style="margin-bottom:0">The work is documented in a <a href="https://drive.google.com/file/d/16-PxY1DCQlVYx2EtUglsbEyFrotmHIMH/view?usp=sharing" target="_blank" rel="noopener">50-page report</a> and was presented at the 2026 NASCC Steel Conference in Atlanta.<br><br><b>Tools:</b> OpenSees, MATLAB</p></div></section>
+<section class="white"><div class="wrap"><h2 class="skills-title">Top Skills Utilized</h2>
+<ul class="skills"><li>Finite Element Analysis</li><li>Steel Plasticity</li><li>Mesh Sensitivity Studies</li><li>MATLAB and OpenSees</li></ul></div></section>
+<section><div class="wrap"><h2>Acknowledgments</h2><div class="thanks"><img src="images/logos/aisc-full.png" alt="American Institute of Steel Construction. Smarter. Stronger. Steel."><img src="images/logos/virginia-tech.png" alt="Virginia Tech"></div></div></section>
+<div class="band"><h2>More Projects</h2></div>
+<section class="white"><div class="wrap"><div class="tiles three">
+<a class="tile" href="base-isolator.html"><img src="images/building-drawing.png" alt="Drawing of the small 3D printed building with dimensions"><span>Virginia Tech Structural Dynamics Course Project</span></a>
+<a class="tile" href="3d-frame-program.html"><img src="images/cee280-bent.jpg" alt="Model of a 3D frame leaning sideways, colored from blue to red by movement"><span>Stanford CEE 280 Course Project</span></a>
+<a class="tile" href="etabs-lateral-models.html"><img src="images/project-construction.jpg" alt="Building under construction with a crane at sunset"><img class="corner" src="images/logos/thornton-tomasetti-square.svg" alt="Thornton Tomasetti logo"><span>Thornton Tomasetti Internship</span></a>
+</div></div></section>
+</main>
+<footer>
+<a href="mailto:ablagunas03@gmail.com">ablagunas03@gmail.com</a>
+<a href="https://www.linkedin.com/in/bryanlagunas/">LinkedIn</a>
+<a href="credits.html">Photo credits</a>
+</footer>
+</body>
+</html>

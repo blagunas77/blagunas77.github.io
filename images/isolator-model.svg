@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" font-family="Arial,sans-serif" font-size="19" fill="#222">
+<rect width="640" height="470" fill="#fff"/>
+<rect x="150" y="50" width="240" height="60" rx="4" fill="#5a5d61"/><text x="270" y="87" text-anchor="middle" fill="#fff" font-weight="700">Roof: 0.518 kg</text>
+<path d="M180 110V240M360 110V240" stroke="#222" stroke-width="7"/>
+<rect x="150" y="240" width="240" height="60" rx="4" fill="#5a5d61"/><text x="270" y="277" text-anchor="middle" fill="#fff" font-weight="700">Isolated floor: 0.535 kg</text>
+<g fill="none" stroke="#c4161c" stroke-width="5" stroke-linejoin="round"><path d="M195 300v12l-16 8 32 14-32 14 32 14-16 8v14"/><path d="M345 300v30M322 330h46M322 330v34M368 330v34M330 350h30M345 350v34"/></g>
+<rect x="110" y="384" width="320" height="16" fill="#222"/>
+<text x="270" y="432" text-anchor="middle">Shaking or fixed base</text>
+<text x="420" y="172" font-weight="700">Building story</text><text x="420" y="197" fill="#5a5d61">bends side to side</text>
+<text x="420" y="332" font-weight="700" fill="#c4161c">Isolator</text><text x="420" y="357" fill="#5a5d61">60 N/m, 13.5% damping</text>
+</svg>

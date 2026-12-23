@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETABS lateral models | Bryan Lagunas</title>
+<meta name="description" content="Two ETABS lateral models for a 3-story mixed-use building, built during a structural engineering internship at Thornton Tomasetti.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero short etabs"><nav aria-label="Main"><a class="mark" href="index.html" aria-label="Bryan Lagunas, home"><img src="images/logos/bl.svg" alt="" width="41" height="22"></a>
+<a href="index.html">Home</a><a href="resume.html">Resume</a><a href="projects.html" aria-current="true">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<div class="title"><h1>Lateral models of a 3-story building</h1><p>How does a building stand up to wind and earthquakes?</p></div></header>
+<main>
+<section class="white"><div class="wrap"><div class="facts"><div><b>3</b>stories, mixed use</div><div><b>2</b>ETABS lateral models</div><div><b>2</b>checks: strength and serviceability</div><div><b>2</b>lateral loads: wind and seismic</div></div></div></section>
+<section><div class="wrap split"><div><h2>The problem</h2><p>Wind and earthquakes push a building sideways. Something has to carry that push down to the foundation, and the building must not sway too much on the way. In this building, most of that job belongs to the walls shown in red.</p>
+<h3>My role</h3><p>I was a structural engineering intern at Thornton Tomasetti in summer 2026. I built two lateral models in ETABS for the project team: one to check strength and one to check serviceability.</p></div>
+<figure><img src="images/lateral-model.png" width="1496" height="875" alt="ETABS model of a 3-story building with gray floor slabs and two groups of red shear walls"><figcaption>The ETABS model. Floors are gray. The shear walls, in red, carry most of the lateral load.</figcaption></figure></div></section>
+<section class="white"><div class="wrap"><h2>See the model</h2>
+<figure><video autoplay controls muted loop playsinline preload="metadata" width="1200" height="710" poster="images/lateral-model-turntable.jpg" aria-label="Turning view of the ETABS model"><source src="videos/lateral-model-turntable.mp4" type="video/mp4"></video><figcaption>Turning around the strength model, slightly sped up. The view is set to wall reinforcing design under ACI 318-14.</figcaption></figure>
+</div></section>
+<section><div class="wrap"><h2>How it moves</h2><p class="lead">Each clip shows the building swaying under one type of load. The movement is enlarged so it can be seen.</p>
+<div class="two"><figure><video autoplay controls muted loop playsinline preload="metadata" width="1200" height="710" poster="images/seismic-sway.jpg" aria-label="Building model swaying under seismic load"><source src="videos/seismic-sway.mp4" type="video/mp4"></video><figcaption><b>Seismic.</b> Earthquake forces come from the ASCE 7 equivalent lateral force method, which swaps the shaking for a set of sideways forces.</figcaption></figure>
+<figure><video autoplay controls muted loop playsinline preload="metadata" width="1200" height="710" poster="images/wind-sway.jpg" aria-label="Building model swaying under wind load"><source src="videos/wind-sway.mp4" type="video/mp4"></video><figcaption><b>Wind.</b> The first of 12 wind load steps in the model.</figcaption></figure></div></div></section>
+<section class="limits"><div class="wrap two"><div><h2 class="left">Why two models</h2><p>Strength asks whether the walls can carry the load. Serviceability asks whether the building stays stiff enough for the people and finishes inside it. The two checks use different load combinations, so each has its own model.</p></div>
+<div><h2 class="left">What I learned</h2><p>Early design is a loop. The building kept changing, so the model did too, and that only works with constant communication across the team.</p></div></div></section>
+<section><div class="wrap"><p class="lead" style="margin-bottom:0"><b>Tools:</b> ETABS, ASCE 7, ACI 318<br><br>Shown with permission from Thornton Tomasetti. The project name, location and results are left out.</p></div></section>
+<section class="white"><div class="wrap"><h2 class="skills-title">Top Skills Utilized</h2>
+<ul class="skills"><li>ETABS Modeling</li><li>Lateral Analysis</li><li>Wind and Seismic Loads</li><li>Strength and Serviceability Checks</li></ul></div></section>
+<div class="band"><h2>More Projects</h2></div>
+<section class="white"><div class="wrap"><div class="tiles three">
+<a class="tile" href="steel-connection-plates.html"><img src="images/gusset-plate.jpg" style="object-position:50% 6%" alt="Steel plate bolted to a brace and welded to a column"><img class="corner" src="images/logos/aisc-square.png" alt="AISC logo"><span>AISC Research Fellowship</span></a>
+<a class="tile" href="base-isolator.html"><img src="images/building-drawing.png" alt="Drawing of the small 3D printed building with dimensions"><span>Virginia Tech Structural Dynamics Course Project</span></a>
+<a class="tile" href="3d-frame-program.html"><img src="images/cee280-bent.jpg" alt="Model of a 3D frame leaning sideways, colored from blue to red by movement"><span>Stanford CEE 280 Course Project</span></a>
+</div></div></section>
+</main>
+<footer>
+<a href="mailto:ablagunas03@gmail.com">ablagunas03@gmail.com</a>
+<a href="https://www.linkedin.com/in/bryanlagunas/">LinkedIn</a>
+<a href="credits.html">Photo credits</a>
+</footer>
+</body>
+</html>

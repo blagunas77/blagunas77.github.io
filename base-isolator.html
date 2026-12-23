@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base isolator | Bryan Lagunas</title>
+<meta name="description" content="Vibration model and shake test of a small base-isolated building, checked against measured accelerations.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero short"><nav aria-label="Main"><a class="mark" href="index.html" aria-label="Bryan Lagunas, home"><img src="images/logos/bl.svg" alt="" width="41" height="22"></a>
+<a href="index.html">Home</a><a href="resume.html">Resume</a><a href="projects.html" aria-current="true">Projects</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<div class="title"><h1>Base isolator for a small-scale building</h1><p>Can a soft layer at the base keep shaking from reaching the roof?</p></div></header>
+<main>
+<section class="white"><div class="wrap"><div class="facts"><div><b>3.7 Hz</b>natural frequency of the building alone</div><div><b>1.2 Hz</b>first natural frequency with the final isolator</div><div><b>68%</b>predicted cut in seismic demand</div><div><b>17 mm</b>predicted peak isolator movement</div></div></div></section>
+<section><div class="wrap split"><div><h2>The problem</h2><p>Shaking does the most harm when it matches a structure's natural frequency. A base isolator is a soft, damped layer that lowers that frequency, so less of the shaking travels up. The same idea protects electronics and machines from vibration.</p><p><b>Our goal:</b> cut the roof acceleration by more than half, while the isolator moved no more than about 38 mm.</p>
+<h3>My role</h3><p>This was a four-person team project in a structural dynamics course at Virginia Tech, February to May 2026. The course supplied the 3D printed building and the isolator parts. Each team chose the springs and damping. We worked on it together and switched roles throughout the project.</p></div>
+<figure><video autoplay muted loop playsinline controls width="1080" height="940" poster="images/isolator-shake.jpg" aria-label="The small building model shaking side to side on a shake table"><source src="videos/isolator-shake.mp4" type="video/mp4"></video><figcaption>The small building on the shake table, at real speed. The clip is cropped and steadied to remove camera wobble.</figcaption></figure></div></section>
+<section class="white"><div class="wrap split"><div><h2>The building</h2><ul><li>One story, 3D printed in PLA plastic.</li><li>100 mm wide and 250 mm tall, with walls only 2 mm thick.</li><li>A 0.5 kg mass on the roof.</li><li>Sliding rods, springs and a small oil reservoir let the isolator move and lose energy.</li><li>Two accelerometers on a Raspberry Pi recorded the motion.</li></ul></div>
+<figure><img src="images/building-drawing.png" width="1500" height="1000" alt="Top, front and 3D views of the building with dimensions in millimeters" loading="lazy"><figcaption>The building we tested. Dimensions are in millimeters. Drawing supplied by the course.</figcaption></figure></div></section>
+<section><div class="wrap split"><figure><img src="images/isolator-model.svg" width="640" height="470" alt="Diagram of two masses: an isolated floor on a spring and damper, and a roof on flexible columns"><figcaption>The model: two moving masses. The isolator is a spring and a damper under the floor.</figcaption></figure>
+<div><h2>The model</h2><ul><li>First we measured the building alone and fitted its mass, stiffness and damping.</li><li>Then we added the isolator as a second degree of freedom.</li><li>We solved for the motion in MATLAB with Newmark time integration, using a solver provided by the course.</li><li>We pulled the model sideways, let it go, and adjusted the isolator's stiffness and damping until the model matched the measured motion.</li><li>We kept softening the isolator until its predicted movement reached our 17 mm target. Final values: 60 N/m and 13.5% damping.</li></ul></div></div></section>
+<section class="white"><div class="wrap"><div><h2>What we found</h2><ul><li><b>The final design beat our goal on paper.</b> It is predicted to cut seismic demand by 68%. The goal was 50%.</li><li><b>The isolator moved the building away from the strongest shaking.</b> Its natural period went from 0.27 to 0.86 seconds, or from about 3.7 Hz to 1.2 Hz.</li><li><b>The model followed the measurements.</b> Predicted and measured motion stayed close on both floors in the release test.</li><li><b>The predicted forces at the base are small:</b> 2.09 N of shear and 0.523 N·m of moment.</li></ul></div>
+<div class="two" style="margin-top:36px"><figure><img src="images/isolator-final-response.png" class="light" width="2085" height="1205" alt="Predicted and measured acceleration of the first and second floors over three seconds, with the curves close together" loading="lazy"><figcaption>Predicted and measured acceleration of the final design after it was pulled sideways and released. The second floor is the roof.</figcaption></figure><figure><img src="images/isolator-design-spectrum.png" class="light" width="1748" height="1236" alt="Design spectrum: acceleration falls as the natural period gets longer, with lines marking the building alone and the isolator" loading="lazy"><figcaption>The design spectrum. The farther right the building's period sits, the less acceleration it feels. The isolator moves it from 0.27 to 0.86 seconds.</figcaption></figure></div></div></section>
+<section class="limits"><div class="wrap two"><div><h2 class="left">Limits</h2><p>The 68% cut is a prediction from the design spectrum, not a shake table measurement. The isolator values were fitted to the same kind of test they are compared with. The model is also linear, so it assumes the springs and columns never yield.</p></div>
+<div><h2 class="left">The trade-off</h2><p>A softer isolator cuts more shaking but moves farther. Our first design had a predicted 51% cut with 11 mm of movement. The final one accepts 17 mm to reach 68%, and still leaves room to move if the shaking is stronger than expected.</p></div></div></section>
+<section><div class="wrap"><p class="lead" style="margin-bottom:0"><b>Tools:</b> MATLAB, Raspberry Pi, accelerometers</p></div></section>
+<section class="white"><div class="wrap"><h2 class="skills-title">Top Skills Utilized</h2>
+<ul class="skills"><li>Structural Dynamics</li><li>Vibration Isolation</li><li>MATLAB Simulation</li><li>Test Data Analysis</li></ul></div></section>
+<div class="band"><h2>More Projects</h2></div>
+<section class="white"><div class="wrap"><div class="tiles three">
+<a class="tile" href="steel-connection-plates.html"><img src="images/gusset-plate.jpg" style="object-position:50% 6%" alt="Steel plate bolted to a brace and welded to a column"><img class="corner" src="images/logos/aisc-square.png" alt="AISC logo"><span>AISC Research Fellowship</span></a>
+<a class="tile" href="3d-frame-program.html"><img src="images/cee280-bent.jpg" alt="Model of a 3D frame leaning sideways, colored from blue to red by movement"><span>Stanford CEE 280 Course Project</span></a>
+<a class="tile" href="etabs-lateral-models.html"><img src="images/project-construction.jpg" alt="Building under construction with a crane at sunset"><img class="corner" src="images/logos/thornton-tomasetti-square.svg" alt="Thornton Tomasetti logo"><span>Thornton Tomasetti Internship</span></a>
+</div></div></section>
+</main>
+<footer>
+<a href="mailto:ablagunas03@gmail.com">ablagunas03@gmail.com</a>
+<a href="https://www.linkedin.com/in/bryanlagunas/">LinkedIn</a>
+<a href="credits.html">Photo credits</a>
+</footer>
+</body>
+</html>
